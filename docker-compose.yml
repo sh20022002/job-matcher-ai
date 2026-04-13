@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - job-matcher
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY}
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+      GITHUB_USERNAME: ${GITHUB_USERNAME}
+      MONGODB_URL: mongodb://admin:password@mongodb:27017
+      DATABASE_NAME: job_matcher_db
+    depends_on:
+      - mongodb
+    networks:
+      - job-matcher
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    networks:
+      - job-matcher
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+
+networks:
+  job-matcher:
+    driver: bridge
