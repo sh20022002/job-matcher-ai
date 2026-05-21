@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .contact-info {
+            font-size: 12px;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #333;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .entry {
+            margin-bottom: 15px;
+        }
+        .entry-header {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .entry-title {
+            font-weight: bold;
+            color: #333;
+        }
+        .entry-date {
+            font-size: 12px;
+            color: #999;
+        }
+        .entry-subtitle {
+            font-style: italic;
+            color: #666;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .entry-description {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #555;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e8;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #333;
+        }
+        .summary-text {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER SECTION -->
+        <div class="header">
+            <div class="name">{{FULL_NAME}}</div>
+            <div class="contact-info">
+                {{EMAIL}} | {{PHONE}} | {{LOCATION}}
+            </div>
+        </div>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        {{#IF_SUMMARY}}
+        <div class="section">
+            <div class="section-title">Professional Summary</div>
+            <div class="summary-text">{{PROFESSIONAL_SUMMARY}}</div>
+        </div>
+        {{/IF_SUMMARY}}
+
+        <!-- SKILLS SECTION -->
+        {{#IF_SKILLS}}
+        <div class="section">
+            <div class="section-title">Skills</div>
+            <div class="skills-list">
+                {{#SKILLS}}
+                <div class="skill-tag">{{SKILL_NAME}}</div>
+                {{/SKILLS}}
+            </div>
+        </div>
+        {{/IF_SKILLS}}
+
+        <!-- EXPERIENCE SECTION -->
+        {{#IF_EXPERIENCE}}
+        <div class="section">
+            <div class="section-title">Professional Experience</div>
+            {{#EXPERIENCE}}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">{{JOB_TITLE}}</div>
+                    <div class="entry-date">{{START_DATE}} - {{END_DATE}}</div>
+                </div>
+                <div class="entry-subtitle">{{COMPANY_NAME}}{{#IF_LOCATION}} | {{LOCATION}}{{/IF_LOCATION}}</div>
+                {{#IF_DESCRIPTION}}
+                <div class="entry-description">{{JOB_DESCRIPTION}}</div>
+                {{/IF_DESCRIPTION}}
+            </div>
+            {{/EXPERIENCE}}
+        </div>
+        {{/IF_EXPERIENCE}}
+
+        <!-- EDUCATION SECTION -->
+        {{#IF_EDUCATION}}
+        <div class="section">
+            <div class="section-title">Education</div>
+            {{#EDUCATION}}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">{{DEGREE}}</div>
+                    <div class="entry-date">{{GRADUATION_DATE}}</div>
+                </div>
+                <div class="entry-subtitle">{{INSTITUTION}}{{#IF_LOCATION}} | {{LOCATION}}{{/IF_LOCATION}}</div>
+                {{#IF_FIELD}}<div class="entry-description">{{FIELD_OF_STUDY}}</div>{{/IF_FIELD}}
+            </div>
+            {{/EDUCATION}}
+        </div>
+        {{/IF_EDUCATION}}
+
+        <!-- PROJECTS SECTION -->
+        {{#IF_PROJECTS}}
+        <div class="section">
+            <div class="section-title">Projects</div>
+            {{#PROJECTS}}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">{{PROJECT_NAME}}</div>
+                    {{#IF_PROJECT_DATE}}<div class="entry-date">{{PROJECT_DATE}}</div>{{/IF_PROJECT_DATE}}
+                </div>
+                {{#IF_PROJECT_TECH}}<div class="entry-subtitle">{{PROJECT_TECH}}</div>{{/IF_PROJECT_TECH}}
+                {{#IF_PROJECT_DESCRIPTION}}<div class="entry-description">{{PROJECT_DESCRIPTION}}</div>{{/IF_PROJECT_DESCRIPTION}}
+            </div>
+            {{/PROJECTS}}
+        </div>
+        {{/IF_PROJECTS}}
+
+        <!-- CERTIFICATIONS SECTION -->
+        {{#IF_CERTIFICATIONS}}
+        <div class="section">
+            <div class="section-title">Certifications</div>
+            {{#CERTIFICATIONS}}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">{{CERTIFICATION_NAME}}</div>
+                    <div class="entry-date">{{CERTIFICATION_DATE}}</div>
+                </div>
+                {{#IF_ISSUER}}<div class="entry-subtitle">{{ISSUER}}</div>{{/IF_ISSUER}}
+            </div>
+            {{/CERTIFICATIONS}}
+        </div>
+        {{/IF_CERTIFICATIONS}}
+    </div>
+</body>
+</html>
