@@ -1,205 +1,153 @@
 # 🤖 Job Matcher AI
 
-An intelligent job matching system that scans WhatsApp chats for job opportunities, tailors your resume using Claude AI, and generates customized cover letters with your GitHub projects.
+A local job search assistant that scans WhatsApp chats for job leads, tailors your resume with Claude AI, and generates customized cover letters using your GitHub projects.
 
 ## Features
 
-✅ **WhatsApp Chat Scraping** - Automatically scan 2 WhatsApp chats for job links  
-✅ **Resume Extraction** - Upload PDF resume and extract structured data  
-✅ **Intelligent Job Matching** - Match resume skills with job requirements using Claude  
-✅ **Resume Tailoring** - Automatically customize resume for each job  
-✅ **Cover Letter Generation** - Generate job-specific cover letters mentioning your GitHub projects  
-✅ **GitHub Integration** - Automatically fetch your 3 top GitHub projects with learnings  
-✅ **Job Tracking** - Keep records of all jobs with tailored resumes and application links  
-✅ **Chat Agent** - Converse with Claude AI about your job search  
+- **WhatsApp Chat Scraping** — Scan two WhatsApp chats for job links and extract job context.
+- **Resume Extraction** — Upload a PDF resume and parse structured contact, skills, experience, and education.
+- **Job Matching** — Match resume skills to job descriptions using Claude AI.
+- **Resume Tailoring** — Produce tailored resume content and format for each job.
+- **Cover Letter Generation** — Generate a job-specific cover letter with GitHub project insights.
+- **GitHub Integration** — Fetch your top GitHub repos and summarize key learnings.
+- **Job Tracking** — Store jobs, tailor results, match scores, and status updates.
+- **Chat Agent** — Talk to Claude AI about resume improvements and job fit.
 
 ## Tech Stack
 
-**Backend:**
-- FastAPI
+**Backend**
 - Python 3.8+
+- FastAPI
 - MongoDB
-- Selenium (WhatsApp Web automation)
 - Anthropic Claude API
-- PyPDF2 (Resume extraction)
+- Selenium / WhatsApp Web automation
+- PyPDF2
 
-**Frontend:**
+**Frontend**
 - React 18
-- Axios (HTTP client)
-- WebSocket (Real-time chat)
+- Axios
+- WebSocket
 
 ## Project Structure
 
-```
+```text
 job-matcher-ai/
 ├── backend/
-│   ├── api/              # API routes
+│   ├── api/              # API route modules
 │   ├── models/           # Pydantic schemas
-│   ├── services/         # Business logic
-│   │   ├── claude_service.py      # Claude AI integration
-│   │   ├── pdf_extractor.py       # Resume parsing
-│   │   ├── github_service.py      # GitHub API
-│   │   ├── whatsapp_scraper.py    # WhatsApp automation
-│   │   └── database.py            # MongoDB operations
-│   ├── config.py         # Configuration
-│   └── main.py           # FastAPI app
+│   ├── services/         # Business logic and integrations
+│   │   ├── claude_service.py
+│   │   ├── database.py
+│   │   ├── github_service.py
+│   │   ├── pdf_extractor.py
+│   │   └── whatsapp_scraper.py
+│   ├── config.py
+│   └── main.py
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/   # React components
+│   │   ├── components/
 │   │   ├── App.js
 │   │   └── index.js
 │   └── package.json
 ├── data/
-│   ├── resumes/          # Uploaded PDFs
-│   └── jobs/             # Job records
+│   ├── jobs/
+│   └── resumes/
 ├── requirements.txt
-└── .env.example
+├── .env.example
+├── README.md
+└── README_LOCAL.md
 ```
 
-## Setup Instructions
-
-### 1. Prerequisites
+## Prerequisites
 
 - Python 3.8+
 - Node.js 14+
-- MongoDB running locally or in cloud
-- Chrome/Chromium browser (for WhatsApp)
+- MongoDB (local or cloud)
+- Chrome/Chromium browser for WhatsApp scanning
 - Claude API key
 
-### 2. Get Claude API Key
-
-1. Go to https://console.anthropic.com/login
-2. Sign up/log in
-3. Go to API Keys section
-4. Create a new key
-5. Copy and save securely
-
-### 3. Get GitHub Token
-
-1. Go to https://github.com/settings/tokens
-2. Click "Generate new token"
-3. Select `public_repo` scope
-4. Copy and save
-
-### 4. Backend Setup
+## Local Setup
 
 ```bash
-# Navigate to project directory
 cd job-matcher-ai
-
-# Create Python virtual environment
 python -m venv venv
-
-# Activate virtual environment
-# Windows:
+# Windows
 venv\Scripts\activate
-# Mac/Linux:
+# Mac/Linux
 source venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Create .env file
 cp .env.example .env
-
-# Edit .env with your credentials
-# CLAUDE_API_KEY=your_key_here
-# GITHUB_TOKEN=your_token_here
-# GITHUB_USERNAME=your_username
-# WHATSAPP_CHAT_1_NAME=Your Chat One
-# WHATSAPP_CHAT_2_NAME=Your Chat Two
-# MONGODB_URL=mongodb://localhost:27017
 ```
 
-### 5. Start MongoDB
+Then edit `.env` and add your credentials:
 
-```bash
-# Using Docker (recommended)
-docker run -d -p 27017:27017 --name mongodb mongo:latest
-
-# Or if installed locally
-mongod
+```env
+CLAUDE_API_KEY=sk-ant-xxxxxxxxxxxxx
+MONGODB_URL=mongodb://localhost:27017
+DATABASE_NAME=job_matcher_db
+GITHUB_TOKEN=your_github_token
+GITHUB_USERNAME=your_github_username
+WHATSAPP_CHAT_1_NAME=Your Chat One
+WHATSAPP_CHAT_2_NAME=Your Chat Two
+BACKEND_PORT=8000
+FRONTEND_PORT=3000
 ```
 
-### 6. Start Backend
+## Start Services
 
 ```bash
+# Start backend
 cd backend
 python main.py
-# Server runs on http://localhost:8000
-```
 
-### 7. Frontend Setup
-
-```bash
-cd frontend
+# Start frontend
+cd ../frontend
 npm install
 npm start
-# App opens at http://localhost:3000
 ```
+
+Then open: `http://localhost:3000`
+
+## Recommended Local Quickstart
+
+Use the bundled local setup scripts for a faster startup:
+
+- Windows: `setup-local.bat`
+- Mac/Linux: `./setup-local.sh`
+
+These scripts create `.env`, install dependencies, start MongoDB (Docker if available), launch the backend, and open the frontend.
 
 ## Usage
 
-### 1. Upload Your Resume
-- Click "Upload Resume" button
-- Select your PDF resume
-- System extracts skills and experience
-
-### 2. Scan WhatsApp Chats
-- Click "Start WhatsApp Scan"
-- **Important**: You must have WhatsApp Web open in your browser
-- Scan QR code if not already logged in
-- System will automatically:
-  - Search for your 2 configured chat names
-  - Extract all messages
-  - Find job links (LinkedIn, Indeed, Glassdoor, etc.)
-
-### 3. Process Jobs
-- Copy a job link from the scan results
-- Paste it in "Job Link" field
-- Click "Process & Tailor Resume"
-- System will:
-  - Extract job description from link
-  - Match your skills against requirements
-  - Tailor resume to highlight matched skills
-  - Generate customized cover letter
-  - Include your GitHub projects with bullet points
-
-### 4. Track Applications
-- View all processed jobs in "My Jobs" tab
-- Update status (Pending/Matched/Applied/Rejected)
-- The system maintains history of each application
-
-### 5. Chat with Agent
-- Click "Chat Agent" tab
-- Ask questions about:
-  - Job matches ("Which job matches my React skills best?")
-  - Resume improvements ("What should I add to my resume?")
-  - Application strategy ("How to improve my match score?")
+1. Upload your resume PDF.
+2. Scan WhatsApp chats with WhatsApp Web open.
+3. Choose a job link and process the job.
+4. Review matched skills, tailored resume content, cover letter, and GitHub projects.
+5. Track job status in the app.
 
 ## API Endpoints
 
-```
-POST   /api/upload-resume           Upload PDF resume
-POST   /api/scrape-whatsapp         Scan 2 WhatsApp chats
-POST   /api/process-job             Tailor resume & generate cover letter
-GET    /api/jobs                    List all job records
-PUT    /api/jobs/{id}               Update job status
-GET    /api/github-projects         Get your GitHub projects
-WS     /api/chat                    WebSocket chat with Claude
-GET    /api/health                  Health check
+```text
+POST   /api/upload-resume
+POST   /api/scrape-whatsapp
+POST   /api/process-job
+GET    /api/jobs
+PUT    /api/jobs/{job_id}
+GET    /api/github-projects
+WS     /api/chat
+GET    /api/health
 ```
 
 ## Configuration
 
-### WhatsApp Chat Names
-Update in `.env`:
-```
-WHATSAPP_CHAT_1_NAME=Your First Group or Person
-WHATSAPP_CHAT_2_NAME=Your Second Group or Person
-```
+Update the `.env` file with your local values.
 
-Must match EXACTLY as shown in WhatsApp Web.
+### WhatsApp chat names
+```
+WHATSAPP_CHAT_1_NAME=Your First WhatsApp Chat
+WHATSAPP_CHAT_2_NAME=Your Second WhatsApp Chat
+```
 
 ### MongoDB
 ```
@@ -207,58 +155,41 @@ MONGODB_URL=mongodb://localhost:27017
 DATABASE_NAME=job_matcher_db
 ```
 
-### Claude Model
-Default: `claude-3-5-sonnet-20241022` (Latest)
-
-## Database Schema
-
-### Jobs Collection
-```json
-{
-  "_id": ObjectId,
-  "job_link": "https://...",
-  "job_title": "Software Engineer",
-  "company": "Company Name",
-  "description": "...",
-  "required_skills": ["Python", "React"],
-  "status": "pending|matched|applied|rejected",
-  "match_score": 85,
-  "tailored_resume": {...},
-  "cover_letter": {...},
-  "github_projects": [...],
-  "application_link": "https://...",
-  "discovered_at": ISODate(),
-  "notes": ""
-}
-```
-
-### Resumes Collection
-```json
-{
-  "_id": ObjectId,
-  "filename": "resume.pdf",
-  "content": {
-    "name": "...",
-    "skills": ["Python", "React"],
-    "experience": [...],
-    "education": [...]
-  },
-  "created_at": ISODate()
-}
-```
-
 ## Troubleshooting
 
-### WhatsApp Scan Not Finding Chats
-- Make sure WhatsApp Web (web.whatsapp.com) is logged in
-- Chat names in `.env` must match EXACTLY as shown in WhatsApp
-- Wait for the 30-second QR scan timeout before proceeding
-- Check browser console for error messages
+### WhatsApp scan fails
+- Ensure WhatsApp Web is logged in in Chrome.
+- Verify chat names match exactly.
+- Keep the browser window active during scraping.
 
-### Resume Extraction Issues
-- PDF must be text-based (not scanned image)
-- Try converting with tools like CloudConvert
-- Check that resume file is under 10MB
+### Resume extraction fails
+- Use a text-based PDF (not scanned image).
+- Keep the file size under 10MB.
+
+### MongoDB errors
+- Confirm MongoDB is running locally or use Docker.
+- Check `MONGODB_URL` in `.env`.
+
+### Claude API errors
+- Confirm `CLAUDE_API_KEY` is set correctly.
+- Use the key from `https://console.anthropic.com/api/keys`.
+
+## Notes
+
+- This repository is designed for local use and development.
+- Do not expose the app publicly without adding authentication and security.
+- Keep `.env` out of version control.
+
+## Useful Files
+
+- `README_LOCAL.md` — Local quickstart guide
+- `GETTING_STARTED_LOCAL.md` — More detailed local setup
+- `backend/main.py` — FastAPI server entrypoint
+- `frontend/` — React user interface
+
+---
+
+**All tests passing:** `python -m pytest -q`
 
 ### MongoDB Connection Error
 ```bash
