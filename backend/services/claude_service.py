@@ -7,7 +7,7 @@ from backend.services.resume_quality_checker import ResumeQualityAgent
 class ClaudeService:
     def __init__(self, api_key: str):
         self.client = anthropic.Anthropic(api_key=api_key)
-        self.model = "claude-3-5-sonnet-20241022"
+        self.model = "claude-sonnet-5-5"
         self.template_engine = TemplateEngine()
         self.tailor_engine = TailorEngine(claude_service=self)
         self.injector = ResumeTemplateInjector()
